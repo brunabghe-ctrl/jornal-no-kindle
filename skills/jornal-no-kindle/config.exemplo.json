@@ -1,11 +1,18 @@
 {
   "nome_jornal": "O Jornal da Ana",
   "como_chamar": "Ana",
+  "edicoes": ["manha", "noite"],
+  "horarios": {"manha": "06:30", "noite": "21:00"},
+  "entrega": "separadas",
+  "tamanho": "curto",
   "cidade": "Toronto",
   "latitude": 43.70643,
   "longitude": -79.39864,
   "fuso": "America/Toronto",
-  "bichos": [
+  "secoes_manha": ["tempo", "pets", "noticias", "tres_coisas_do_dia"],
+  "secoes_noite": ["fofoca", "coisas_boas", "curiosidade", "tira_da_cabeca"],
+  "tempo": {"quer": true, "o_que_importa": ["o que vestir", "neve e gelo na calçada"]},
+  "pets": [
     {
       "nome": "Pipoca",
       "especie": "cachorro",
@@ -18,8 +25,11 @@
   ],
   "assuntos_manha": ["inteligência artificial", "carreira e trabalho remoto"],
   "assuntos_noite": ["fofoca de famosos", "reality shows", "notícias boas", "curiosidades de ciência"],
-  "fontes": ["Metrópoles (celebridades)", "Good News Network", "The Neuron (IA)"],
-  "horarios": {"manha": "06:30", "noite": "21:00"},
+  "nao_quero": ["política", "crime"],
+  "fontes": ["g1", "Metrópoles (celebridades)", "Good News Network"],
+  "capa": {"estilo": "icone", "icone_manha": "sol", "icone_noite": "lua"},
   "kindle_email": "exemplo_123@kindle.com",
-  "envio_automatico": false
+  "envio": "conector do Gmail",
+  "envio_automatico": false,
+  "notas": ""
 }

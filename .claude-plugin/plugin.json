@@ -1,7 +1,7 @@
 {
   "name": "jornal-no-kindle",
-  "version": "0.1.0",
-  "description": "Um jornal pessoal no Kindle, com capa de primeira página: edição da manhã (tempo, bichos, agenda, notícias) e da noite (fofoca, coisas boas, fim). Pra ler no lugar de ficar rolando o feed.",
+  "version": "0.2.0",
+  "description": "Um jornal pessoal no Kindle, montado sob medida a partir de uma entrevista: você escolhe os assuntos, as edições (manhã, noite ou as duas) e a capa. Pra ler no lugar de ficar rolando o feed.",
   "author": {
     "name": "Bruna Ghetti (@brunahosts)"
   },

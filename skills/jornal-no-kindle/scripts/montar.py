@@ -128,12 +128,44 @@ def quebra(d, txt, f, larg):
     return linhas + ([atual] if atual else [])
 
 
+def desenhar_icone(im, d, tipo, cx, cy, r, TINTA, PAPEL):
+    """Sol ou lua em traço, no estilo de ilustração de jornal."""
+    import math
+    w = max(6, r // 10)
+    if tipo == "sol":
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=TINTA, width=w)
+        for k in range(12):
+            a = k * math.pi / 6
+            d.line((cx + math.cos(a) * (r * 1.35), cy + math.sin(a) * (r * 1.35),
+                    cx + math.cos(a) * (r * 1.9), cy + math.sin(a) * (r * 1.9)), fill=TINTA, width=w)
+    elif tipo == "lua":
+        from PIL import Image, ImageChops, ImageDraw, ImageFilter
+        m = Image.new("L", im.size, 0)
+        md = ImageDraw.Draw(m)
+        md.ellipse((cx - r, cy - r, cx + r, cy + r), fill=255)
+        ox, oy, rc = cx + r * 0.55, cy - r * 0.35, r * 0.95
+        md.ellipse((ox - rc, oy - rc, ox + rc, oy + rc), fill=0)
+        dentro = m.filter(ImageFilter.MinFilter(2 * w + 1))
+        borda = ImageChops.subtract(m, dentro)
+        im.paste(TINTA, (0, 0), borda)
+        for sx, sy, sr in ((1.35, -0.95, 0.16), (1.7, -0.15, 0.1), (1.15, 0.75, 0.12)):
+            x, y, e = cx + r * sx, cy + r * sy, r * sr
+            d.line((x - e, y, x + e, y), fill=TINTA, width=max(4, w // 2))
+            d.line((x, y - e, x, y + e), fill=TINTA, width=max(4, w // 2))
+
+
 def fazer_capa(capa, nome_jornal):
+    """Duas opções de capa (a pessoa escolhe na configuração):
+    estilo "manchetes": primeira página de jornal, com manchete, chamadas e um ícone pequeno;
+    estilo "icone": nome, data e um sol (manhã) ou uma lua (noite) grande, sem notícia.
+    icone: "sol", "lua" ou "nenhum"."""
     from PIL import Image, ImageDraw
     W, H, M = 1600, 2560, 110
     PAPEL, TINTA, CINZA = 246, 18, 110
     im = Image.new("L", (W, H), PAPEL)
     d = ImageDraw.Draw(im)
+    estilo = capa.get("estilo", "manchetes")
+    icone = capa.get("icone", "sol")
 
     def centro(y, txt, f, cor=TINTA):
         d.text(((W - d.textlength(txt, font=f)) / 2, y), txt, font=f, fill=cor)
@@ -154,44 +186,53 @@ def fazer_capa(capa, nome_jornal):
     centro(y + 110, capa.get("local", ""), fonte("italico", 40), CINZA)
     y += 185
     d.line((M, y, W - M, y), fill=TINTA, width=3)
-    y += 45
-    fm = fonte("titulo", 116)
-    for l in quebra(d, capa.get("manchete", ""), fm, W - 2 * M)[:3]:
-        centro(y, l, fm); y += 132
-    y += 20
-    fi = fonte("italico", 46)
-    for l in quebra(d, capa.get("linha_fina", ""), fi, W - 2 * M - 120)[:3]:
-        centro(y, l, fi, 60); y += 60
-    # vinheta: um sol simples, em traço
-    cx, cy, r = W // 2, y + 150, 80
-    d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=TINTA, width=8)
-    for k in range(12):
-        import math
-        a = k * math.pi / 6
-        d.line((cx + math.cos(a) * (r + 30), cy + math.sin(a) * (r + 30),
-                cx + math.cos(a) * (r + 75), cy + math.sin(a) * (r + 75)), fill=TINTA, width=7)
-    y = cy + r + 130
-    d.line((M, y, W - M, y), fill=TINTA, width=6)
-    y += 40
-    colw = (W - 2 * M - 60) / 2
-    fr, fc = fonte("negrito", 34), fonte("negrito", 48)
-    chamadas = capa.get("chamadas", [])[:4]
-    for i, (rot, txt) in enumerate(chamadas):
-        x = M + (i % 2) * (colw + 60)
-        yy = y + (i // 2) * 280
-        d.text((x, yy), str(rot).upper(), font=fr, fill=CINZA)
-        ly = yy + 50
-        for l in quebra(d, txt, fc, colw)[:3]:
-            d.text((x, ly), l, font=fc, fill=TINTA); ly += 60
-    if chamadas:
-        d.line((W / 2, y, W / 2, y + (250 if len(chamadas) <= 2 else 500)), fill=TINTA, width=2)
+
+    if estilo == "icone":
+        topo, base = y, H - 300
+        if capa.get("edicao"):
+            fe = fonte("italico", 72)
+            centro(base - 140, capa["edicao"], fe)
+        if icone in ("sol", "lua"):
+            desenhar_icone(im, d, icone, W // 2 - (70 if icone == "lua" else 0), (topo + base - 140) // 2, 300, TINTA, PAPEL)
+    else:
+        y += 45
+        fm = fonte("titulo", 116)
+        for l in quebra(d, capa.get("manchete", ""), fm, W - 2 * M)[:3]:
+            centro(y, l, fm); y += 132
+        y += 20
+        fi = fonte("italico", 46)
+        for l in quebra(d, capa.get("linha_fina", ""), fi, W - 2 * M - 120)[:3]:
+            centro(y, l, fi, 60); y += 60
+        if icone in ("sol", "lua"):
+            cy, r = y + 150, 75
+            desenhar_icone(im, d, icone, W // 2, cy, r, TINTA, PAPEL)
+            y = cy + r + 130
+        else:
+            y += 60
+        d.line((M, y, W - M, y), fill=TINTA, width=6)
+        y += 40
+        colw = (W - 2 * M - 60) / 2
+        fr, fc = fonte("negrito", 34), fonte("negrito", 48)
+        chamadas = capa.get("chamadas", [])[:4]
+        for i, (rot, txt) in enumerate(chamadas):
+            x = M + (i % 2) * (colw + 60)
+            yy = y + (i // 2) * 280
+            d.text((x, yy), str(rot).upper(), font=fr, fill=CINZA)
+            ly = yy + 50
+            for l in quebra(d, txt, fc, colw)[:3]:
+                d.text((x, ly), l, font=fc, fill=TINTA); ly += 60
+        if chamadas:
+            d.line((W / 2, y, W / 2, y + (250 if len(chamadas) <= 2 else 500)), fill=TINTA, width=2)
+
     yb = H - 175
     d.line((M, yb - 30, W - M, yb - 30), fill=TINTA, width=6)
-    d.text((M, yb), "TEMPO", font=fonte("negrito", 38), fill=CINZA)
-    d.text((M, yb + 50), capa.get("tempo", ""), font=fonte("texto", 60), fill=TINTA)
+    if capa.get("tempo"):
+        d.text((M, yb), "TEMPO", font=fonte("negrito", 38), fill=CINZA)
+        d.text((M, yb + 50), capa["tempo"], font=fonte("texto", 60), fill=TINTA)
     desp = capa.get("despedida", "")
     fd = fonte("italico", 54)
-    d.text((W - M - d.textlength(desp, font=fd), yb + 56), desp, font=fd, fill=TINTA)
+    xd = W - M - d.textlength(desp, font=fd) if capa.get("tempo") else (W - d.textlength(desp, font=fd)) / 2
+    d.text((xd, yb + 56), desp, font=fd, fill=TINTA)
     # menor e com poucos tons de cinza: arquivo leve pra mandar por e-mail
     pequena = im.resize((800, 1280), Image.LANCZOS).quantize(8)
     buf = io.BytesIO()

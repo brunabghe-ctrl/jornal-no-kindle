@@ -2,6 +2,9 @@
   "nome_jornal": "O Jornal da Ana",
   "titulo": "O Jornal da Ana · 10/12",
   "capa": {
+    "estilo": "manchetes",
+    "icone": "sol",
+    "edicao": "edição da manhã e da noite",
     "data": "Quinta-feira, 10 de dezembro de 2026",
     "local": "Toronto · edição de exemplo",
     "manchete": "O Claude achou um candidato a planeta anão",

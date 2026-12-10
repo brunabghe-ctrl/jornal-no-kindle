@@ -1,28 +1,42 @@
 # Jornal no Kindle
 
-Um jornal só seu, que chega no Kindle duas vezes por dia, com capa de primeira página. Foi feito pra trocar o scroll de antes de dormir por uma leitura que **tem fim**.
+Um jornal só seu, que chega no Kindle com capa e tudo. Foi feito pra trocar o scroll de antes de dormir por uma leitura que **tem fim**.
 
-![Capa de exemplo](exemplo/capa-exemplo.png)
+Nada de jornal padrão: antes de montar o primeiro, o Claude faz uma entrevista rápida com você. Você escolhe:
 
-- **Edição da manhã (uns 5 minutos):** o tempo hora a hora e o que vestir, dicas pro passeio com os seus bichos, espaço pra agenda e as notícias do assunto que você acompanha.
-- **Edição da noite (uns 10 minutos):** fofoca e cultura pop contadas com começo, meio e fim, coisas boas, uma curiosidade, um espaço pra anotar o que ficou pra amanhã e um "fim." de verdade.
+- **Quando:** só de manhã, só à noite ou nos dois horários.
+- **O que ler:** os assuntos que você gosta (notícias, IA, fofoca, reality, futebol, livros, o que for) e o que você **não** quer ver.
+- **Os extras:** previsão do tempo e o que vestir, dicas pro passeio dos seus pets, espaço pra anotar o dia, coisas boas, curiosidades. Só entra o que você marcar.
+- **A capa:** primeira página de jornal com as manchetes do dia, ou uma capa simples com um sol de manhã e uma lua à noite.
 
-Quem monta o jornal é o Claude, com esta skill. Ele lê as fontes que você escolher, escreve as edições, faz a capa e manda pro seu Kindle por e-mail.
+| Capa de jornal | Capa de ícone (manhã) | Capa de ícone (noite) |
+| --- | --- | --- |
+| ![Capa de jornal](exemplo/capa-exemplo.png) | ![Capa com sol](exemplo/capa-icone-sol.png) | ![Capa com lua](exemplo/capa-icone-lua.png) |
+
+Quem monta é o Claude, com esta skill. Ele lê as fontes que você escolher, escreve em português do Brasil, faz a capa e manda pro seu Kindle pelo seu Gmail.
 
 ## O que você precisa
 
 - Um Kindle com Wi-Fi (qualquer modelo; não precisa desbloquear nada).
 - Um plano pago do Claude, com o app no computador (Claude Code ou Cowork).
-- Um e-mail conectado ao Claude pra fazer o envio (o conector do Gmail funciona), ou o Gmail aberto no Chrome com o Claude no Chrome.
+- Uma conta do Gmail, conectada ao Claude como conector (é só clicar em "Conectar", o passo a passo está abaixo).
 - Python 3 no computador. Pra ter capa, também o Pillow: `pip install pillow`.
 
 ## Passo 1: preparar o Kindle (5 minutos, na Amazon)
 
 1. Entre em **Gerenciar conteúdo e dispositivos → Preferências → Configurações de documentos pessoais**.
 2. Anote o endereço **Enviar para o Kindle** do seu aparelho (termina em `@kindle.com`).
-3. Na mesma página, em **Lista de e-mails de documentos pessoais aprovados**, adicione o e-mail que vai mandar o jornal.
+3. Na mesma página, em **Lista de e-mails de documentos pessoais aprovados**, adicione o seu Gmail.
 
-## Passo 2: instalar a skill
+## Passo 2: conectar o Gmail no Claude (1 minuto)
+
+1. No Claude, abra **Configurações → Conectores**.
+2. Procure **Gmail** e clique em **Conectar**.
+3. Vai abrir uma página do Google. Escolha a sua conta e clique em **Permitir**.
+
+Pronto. Você não precisa fazer login no Gmail dentro do Claude nem digitar senha em lugar nenhum.
+
+## Passo 3: instalar a skill
 
 **Pelo app do Claude, sem digitar nada:** vá em **Plugins → Marketplace → adicionar**, cole o endereço abaixo e instale o **jornal-no-kindle**.
 
@@ -50,25 +64,32 @@ e depois
 
 **No claude.ai:** baixe este repositório (botão verde **Code → Download ZIP**), compacte só a pasta `skills/jornal-no-kindle` num arquivo .zip e envie em **Configurações → Capacidades → Skills**.
 
-## Passo 3: pedir o primeiro jornal
+## Passo 4: a entrevista e o primeiro jornal
 
 Numa conversa nova, escreva: **"quero configurar o meu jornal no Kindle"**.
 
-Primeiro você escolhe **o nome do seu jornal**, que vai na capa (se não tiver ideia, o Claude te dá algumas opções). Depois ele pergunta a cidade, os seus bichos, os assuntos da manhã e da noite, as fontes, os horários e o endereço do Kindle. Depois ele monta a primeira edição e **te mostra a capa e o conteúdo antes de mandar**. Você pede os ajustes que quiser. Só depois que você aprovar ele manda pro Kindle.
+O Claude vai te fazer umas perguntas, poucas de cada vez: o nome do seu jornal, os horários, o que você gosta de ler, os extras, a capa e o endereço do Kindle. Ele não supõe nada sobre você: se você não falar de pet, não tem pet no jornal.
 
-## Passo 4 (opcional): receber sozinho todo dia
+Depois ele monta a primeira edição e **te mostra a capa e o conteúdo antes de mandar**. Você pede os ajustes que quiser. Só depois que você aprovar ele manda pro Kindle.
 
-Depois de aprovar a primeira edição, peça: **"agenda o meu jornal pras 6h30 e pras 21h"**.
+## Passo 5 (opcional): receber sozinho todo dia
 
-- **Tarefa agendada no computador:** o computador precisa estar ligado, acordado e com o Claude aberto nesses horários.
-- **Tarefa agendada na nuvem:** roda nos servidores do Claude, com o computador desligado. É o melhor jeito pra um jornal diário.
+Depois de aprovar a primeira edição, peça: **"agenda o meu jornal"**. O Claude vai te explicar as opções. Resumindo:
+
+| Jeito | Funciona com o computador desligado? | O que precisa |
+| --- | --- | --- |
+| Tarefa agendada no computador | Não. O computador precisa estar ligado, acordado e com o Claude aberto no horário. | Nada além do app. |
+| Uma entrega só, à noite | Precisa do computador ligado só nesse horário. A edição da noite e a da manhã seguinte chegam juntas. | Nada além do app. |
+| Tarefa agendada na nuvem | Sim. Roda nos servidores do Claude. | Uma conta no GitHub conectada ao Claude, e o Gmail conectado. |
 
 ## Regras que o jornal segue
 
 - Nenhuma notícia inventada. Cada item tem data e fonte no rodapé. Se não achar nada confirmado, a seção fica menor.
+- Português do Brasil, revisado antes de chegar em você.
+- Manchete que se explica sozinha: quem lê só a capa entende o que aconteceu.
 - A edição da noite não tem nada urgente, nada de trabalho e nada pra clicar.
-- As dicas dos bichos são regras gerais. Na dúvida, vale o que o veterinário disser.
-- Os seus dados (cidade, bichos, endereço do Kindle) ficam só no seu computador, em `~/.jornal-no-kindle/config.json`.
+- As dicas pros pets são regras gerais. Na dúvida, vale o que o veterinário disser.
+- Os seus dados (cidade, pets, endereço do Kindle) ficam só no seu computador, em `~/.jornal-no-kindle/config.json`.
 
 ## A biblioteca do Kindle vai encher?
 
@@ -78,15 +99,17 @@ Cada edição vira um documento. Com o mesmo padrão de título, a de hoje fica 
 
 ```
 skills/jornal-no-kindle/
-  SKILL.md               instruções pro Claude
-  scripts/tempo.py       previsão do tempo (Open-Meteo, grátis)
-  scripts/montar.py      capa + EPUB
-  config.exemplo.json    modelo da configuração
-  edicao.exemplo.json    modelo de uma edição
+  SKILL.md                              instruções pro Claude (entrevista, escrita, envio)
+  referencias/portugues-do-brasil.md    guia de escrita em português do Brasil
+  scripts/tempo.py                      previsão do tempo (Open-Meteo, grátis)
+  scripts/montar.py                     capa + EPUB
+  config.exemplo.json                   modelo da configuração
+  edicao.exemplo.json                   modelo de uma edição
+  exemplo/                              as opções de capa
 ```
 
 ---
 
 Feito por Bruna Ghetti, do [@brunahosts](https://instagram.com/brunahosts), com o Claude. Licença MIT: pode usar, mudar e compartilhar.
 
-**English:** a Claude skill that writes a personal two-edition daily newspaper (morning and night) with a front-page cover and sends it to your Kindle as an EPUB. Built to replace bedtime doomscrolling with reading that ends. Content is in Brazilian Portuguese.
+**English:** a Claude skill that interviews you, then writes a personal daily newspaper (morning, night or both) with a cover and sends it to your Kindle as an EPUB through your connected Gmail. Built to replace bedtime doomscrolling with reading that ends. Content is in Brazilian Portuguese.
