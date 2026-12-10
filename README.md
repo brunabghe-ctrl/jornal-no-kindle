@@ -24,7 +24,13 @@ Quem monta o jornal é o Claude, com esta skill. Ele lê as fontes que você esc
 
 ## Passo 2: instalar a skill
 
-**No Claude Code (app do Claude no computador):** digite
+**O jeito mais fácil (app do Claude no computador):** abra uma conversa nova e mande esta frase:
+
+> Instala pra mim o plugin jornal-no-kindle do GitHub brunabghe-ctrl/jornal-no-kindle e depois me ajuda a configurar o meu jornal no Kindle.
+
+O Claude instala sozinho e já começa as perguntas.
+
+**Se preferir fazer na mão:** digite
 
 ```
 /plugin marketplace add brunabghe-ctrl/jornal-no-kindle
