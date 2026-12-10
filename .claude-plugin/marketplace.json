@@ -1,0 +1,12 @@
+{
+  "name": "jornal-no-kindle",
+  "description": "Jornal no Kindle: a skill que monta e envia um jornal pessoal pro seu Kindle.",
+  "owner": {"name": "Bruna Ghetti (@brunahosts)"},
+  "plugins": [
+    {
+      "name": "jornal-no-kindle",
+      "source": "./",
+      "description": "Um jornal pessoal no Kindle, com capa de primeira página: edição da manhã e da noite."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+config.json
+edicao.json
+*.epub
+.DS_Store
+__pycache__/

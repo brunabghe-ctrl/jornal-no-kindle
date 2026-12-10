@@ -1,0 +1,25 @@
+{
+  "nome_jornal": "O Jornal da Ana",
+  "como_chamar": "Ana",
+  "cidade": "Toronto",
+  "latitude": 43.70643,
+  "longitude": -79.39864,
+  "fuso": "America/Toronto",
+  "bichos": [
+    {
+      "nome": "Pipoca",
+      "especie": "cachorro",
+      "raca": "vira-lata",
+      "peso_kg": 8,
+      "idade": "3 anos",
+      "pelo": "curto e fino",
+      "datas": {"aniversario": "03-15"}
+    }
+  ],
+  "assuntos_manha": ["inteligência artificial", "carreira e trabalho remoto"],
+  "assuntos_noite": ["fofoca de famosos", "reality shows", "notícias boas", "curiosidades de ciência"],
+  "fontes": ["Metrópoles (celebridades)", "Good News Network", "The Neuron (IA)"],
+  "horarios": {"manha": "06:30", "noite": "21:00"},
+  "kindle_email": "exemplo_123@kindle.com",
+  "envio_automatico": false
+}

@@ -1,0 +1,91 @@
+{
+  "nome_jornal": "O Jornal da Ana",
+  "titulo": "O Jornal da Ana · 10/12",
+  "capa": {
+    "data": "Quinta-feira, 10 de dezembro de 2026",
+    "local": "Toronto · edição de exemplo",
+    "manchete": "O Claude achou um candidato a planeta anão",
+    "linha_fina": "Em menos de cinco horas, em dados de telescópio que qualquer pessoa pode baixar.",
+    "chamadas": [
+      ["Céu", "Chuva de estrelas cadentes no fim de semana"],
+      ["Coisas boas", "O menino que vende ovos pra pagar material escolar"],
+      ["Pipoca", "Casaquinho no passeio da manhã"],
+      ["Tempo", "Até 7°C à tarde, sem chuva"]
+    ],
+    "tempo": "máx 7°  mín 1°  sem chuva",
+    "despedida": "bom dia, boa noite"
+  },
+  "cadernos": [
+    {
+      "subtitulo": "Edição da manhã · uns 5 minutos",
+      "data": "Quinta-feira, 10 de dezembro de 2026 · Toronto",
+      "secoes": [
+        {
+          "rotulo": "Manchete",
+          "titulo": "O Claude achou um candidato a planeta anão além de Netuno",
+          "linha_fina": "Em menos de cinco horas, em dados de telescópio que qualquer pessoa pode baixar.",
+          "letra_grande": true,
+          "paragrafos": [
+            "Um doutorando da Universidade de Toronto pediu ao Claude que procurasse, em observações públicas de telescópio, sinais do hipotético Planeta Nove. O Planeta Nove não apareceu, mas o Claude apontou outro objeto, estimado entre 700 e 900 km de diâmetro.",
+            "Uma equipe do MIT chegou ao mesmo objeto de forma independente. Por enquanto, ele ainda é só um candidato."
+          ],
+          "fonte": "Fonte: Anthropic, via The Neuron (9/12)"
+        },
+        {
+          "rotulo": "O dia lá fora",
+          "titulo": "Até 7°C à tarde e sem chuva",
+          "tabela": [["Hora", "Temp.", "Sensação"], ["6h", "1°C", "-2°C"], ["9h", "3°C", "0°C"], ["12h", "7°C", "4°C"], ["15h", "7°C", "4°C"], ["18h", "4°C", "0°C"]],
+          "paragrafos": ["**O que levar:** casaco médio e luva fina pra sair cedo. À tarde dá pra abrir o casaco."],
+          "fonte": "Previsão: Open-Meteo"
+        },
+        {
+          "rotulo": "A Pipoca",
+          "titulo": "Casaquinho de manhã, passeio longo à tarde",
+          "paragrafos": [
+            "Cedo, a sensação fica perto de -2°C, e com 8 kg e pelo curto a Pipoca sente frio rápido. O melhor horário pro passeio é entre 12h e 15h.",
+            "Na dúvida, vale o que o veterinário dela disser."
+          ]
+        },
+        {
+          "rotulo": "Hoje",
+          "paragrafos": ["As 3 coisas que importam hoje:"],
+          "linhas_pra_escrever": 3
+        }
+      ],
+      "fim": "bom dia :)"
+    },
+    {
+      "subtitulo": "Edição da noite · uns 8 minutos",
+      "data": "Quinta-feira, 10 de dezembro de 2026",
+      "secoes": [
+        {
+          "rotulo": "Coisas boas",
+          "materias": [
+            {
+              "titulo": "O menino das galinhas",
+              "paragrafos": ["Masimba, de 14 anos, cria galinhas e vende os ovos há dois anos. O dinheiro vai pra uma ONG que compra material escolar pra crianças no Zimbábue, de onde vem parte da família dele."],
+              "fonte": "Fonte: Good News Network (9/12)"
+            },
+            {
+              "titulo": "Mil transplantes em um ano",
+              "paragrafos": ["O hospital da Universidade Emory, em Atlanta, fez 1.000 transplantes num único ano, o primeiro dos EUA a chegar nesse número."],
+              "fonte": "Fonte: Good News Network (9/12)"
+            }
+          ]
+        },
+        {
+          "rotulo": "Pra olhar pro céu",
+          "titulo": "Chuva de estrelas cadentes no fim de semana",
+          "paragrafos": ["As Geminídeas chegam ao pico nas noites de 13 e 14 de dezembro, com até 120 meteoros por hora em céu bem escuro. A Lua vai estar fininha e quase não atrapalha."],
+          "fonte": "Fonte: Good News Network (9/12)"
+        },
+        {
+          "rotulo": "Tira da cabeça",
+          "paragrafos": ["Escreve no papel o que ficou pra amanhã. O que está escrito não precisa ficar rodando na cabeça."],
+          "linhas_pra_escrever": 3
+        }
+      ],
+      "fim": "fim.\no celular já pode ficar fora do quarto."
+    }
+  ]
+}
