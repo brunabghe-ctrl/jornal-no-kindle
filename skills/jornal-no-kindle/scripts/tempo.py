@@ -12,9 +12,23 @@ import urllib.parse
 import urllib.request
 
 
-def baixar(url):
-    with urllib.request.urlopen(url, timeout=20) as r:
-        return json.load(r)
+def baixar(url, tentativas=5):
+    """Baixa o JSON. Se o serviço pedir pra esperar (erro 429, comum em servidores na nuvem),
+    tenta de novo com intervalos cada vez maiores."""
+    import time
+    import urllib.error
+    for i in range(tentativas):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "jornal-no-kindle"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504) or i == tentativas - 1:
+                raise
+        except urllib.error.URLError:
+            if i == tentativas - 1:
+                raise
+        time.sleep(5 * 2 ** i)
 
 
 def achar_cidade(nome):

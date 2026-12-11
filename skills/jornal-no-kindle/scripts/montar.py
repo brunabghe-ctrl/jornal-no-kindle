@@ -92,28 +92,47 @@ def pagina(titulo, corpo):
 
 # ---------- capa ----------
 
+LIB = "/usr/share/fonts/truetype/liberation/"
+DJV = "/usr/share/fonts/truetype/dejavu/"
 FONTES = {
     "titulo": ["/System/Library/Fonts/Supplemental/Didot.ttc:2", "/System/Library/Fonts/Supplemental/Georgia Bold.ttf",
-               "C:/Windows/Fonts/georgiab.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"],
+               "C:/Windows/Fonts/georgiab.ttf", DJV + "DejaVuSerif-Bold.ttf", LIB + "LiberationSerif-Bold.ttf"],
     "texto": ["/System/Library/Fonts/Supplemental/Georgia.ttf", "C:/Windows/Fonts/georgia.ttf",
-              "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"],
+              DJV + "DejaVuSerif.ttf", LIB + "LiberationSerif-Regular.ttf"],
     "negrito": ["/System/Library/Fonts/Supplemental/Georgia Bold.ttf", "C:/Windows/Fonts/georgiab.ttf",
-                "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"],
+                DJV + "DejaVuSerif-Bold.ttf", LIB + "LiberationSerif-Bold.ttf"],
     "italico": ["/System/Library/Fonts/Supplemental/Georgia Italic.ttf", "C:/Windows/Fonts/georgiai.ttf",
-                "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf"],
+                DJV + "DejaVuSerif-Italic.ttf", LIB + "LiberationSerif-Italic.ttf"],
 }
 
 
-def fonte(tipo, tam):
+def _abrir(lista, tam):
     from PIL import ImageFont
-    for c in FONTES[tipo]:
+    for c in lista:
         caminho, idx = (c[:-2], c[-1]) if c.endswith((":1", ":2", ":3")) else (c, "0")
         if os.path.exists(caminho):
             try:
                 return ImageFont.truetype(caminho, tam, index=int(idx or 0))
             except OSError:
                 continue
-    return ImageFont.load_default(tam)
+    return None
+
+
+def fonte(tipo, tam):
+    """Procura a fonte do tipo pedido; se não achar, usa qualquer outra fonte de verdade
+    (a fonte padrão do Pillow não tem acento e quebra palavras como "edição")."""
+    f = _abrir(FONTES[tipo], tam)
+    for outro in ("texto", "titulo", "negrito", "italico"):
+        if f is None:
+            f = _abrir(FONTES[outro], tam)
+    if f is None:
+        import glob
+        f = _abrir(sorted(glob.glob("/usr/share/fonts/**/*.ttf", recursive=True)), tam)
+    if f is None:
+        print("Aviso: nenhuma fonte encontrada; a capa pode sair sem acento.", file=sys.stderr)
+        from PIL import ImageFont
+        return ImageFont.load_default(tam)
+    return f
 
 
 def quebra(d, txt, f, larg):

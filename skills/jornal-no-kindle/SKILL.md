@@ -74,7 +74,7 @@ Se a pessoa já tem uma configuração antiga, leia o que tiver. Trate a chave a
 
 Monte **só as seções que estão na configuração dela**, na ordem que ela aprovou.
 
-1. **Tempo** (só se ela quis): `python3 scripts/tempo.py LAT LON FUSO hoje` (edição da manhã montada no mesmo dia) ou `amanha` (edição montada na véspera). Use os números que o script devolve, sem arredondar pra melhor ou pior. Traduza no que importa pra ela: o que vestir, se leva guarda-chuva, se a calçada vai ter gelo.
+1. **Tempo** (só se ela quis): `python3 scripts/tempo.py LAT LON FUSO hoje` (edição da manhã montada no mesmo dia) ou `amanha` (edição montada na véspera). O script já tenta de novo sozinho quando o serviço pede pra esperar. Se mesmo assim falhar, escreva no jornal que a previsão não veio, em vez de inventar. Use os números que o script devolve, sem arredondar pra melhor ou pior. Traduza no que importa pra ela: o que vestir, se leva guarda-chuva, se a calçada vai ter gelo.
 2. **Pets** (só se ela tem e quis): a partir da sensação térmica, do peso e do pelo de cada um. Pet pequeno, filhote, idoso ou de pelo fino sente frio antes. Regras gerais pra cães: abaixo de uns -10°C de sensação, ou com sal e gelo na calçada, pensar em bota; cão pequeno ou de pelo fino perto de 0°C já pode precisar de casaco; no calor, encostar a mão no asfalto por 7 segundos. Diga o melhor horário pro passeio. Escreva sempre que, na dúvida, vale o que o veterinário disser. Lembre as datas especiais alguns dias antes.
 3. **Notícias:** busque nas fontes dela o que saiu nas últimas 24 a 48 horas. Abra cada matéria antes de usar. Pule tudo que estiver na lista do que ela não quer ver.
 4. **Escreva** seguindo a seção 3 e `referencias/portugues-do-brasil.md`.
@@ -150,7 +150,7 @@ O jornal vai por e-mail, do endereço que ela aprovou na Amazon pro endereço @k
 
 Não peça pra ela digitar e-mail e senha num navegador dentro do Claude, nem pra fazer login no Gmail por aqui. Com o conector, ela nem precisa disso. Depois que ela conectar, se a ferramenta ainda não aparecer, peça pra abrir uma conversa nova.
 
-**Como anexar:** gere o base64 do arquivo com `python3 -c "import base64,sys;print(base64.b64encode(open(sys.argv[1],'rb').read()).decode())" ARQUIVO.epub` e mande com `mimeType` `application/epub+zip`. Copie o base64 inteiro, sem cortar nem mudar nenhum caractere. Quanto menor o arquivo, mais seguro: a capa de ícone deixa o EPUB com uns 20 a 30 KB; a de manchetes, uns 45 a 50 KB.
+**Como anexar:** primeiro tente anexar **pelo próprio arquivo**, sem copiar o conteúdo. Algumas versões da ferramenta aceitam uma referência ao arquivo no lugar do base64 (a descrição da ferramenta ou o próprio ambiente diz o formato). Na nuvem, o arquivo precisa estar dentro da pasta de trabalho da sessão: se estiver em `/tmp` e a ferramenta recusar, copie pra pasta de trabalho e tente de novo. Só se não houver esse jeito, mande o base64: gere com `python3 -c "import base64,sys;print(base64.b64encode(open(sys.argv[1],'rb').read()).decode())" ARQUIVO.epub`, use `mimeType` `application/epub+zip` e copie o base64 inteiro, sem cortar nem mudar nenhum caractere. Quanto menor o arquivo, mais seguro: a capa de ícone deixa o EPUB com uns 20 a 30 KB; a de manchetes, uns 45 a 50 KB.
 
 **Sem o conector** (só se ela não quiser conectar): diga onde o arquivo foi salvo e explique como ela anexa e manda do próprio Gmail.
 
@@ -164,7 +164,10 @@ Só ofereça depois que ela aprovar a primeira edição. Seja honesta sobre o qu
 
 1. **Tarefa agendada no computador** (a mais simples de ligar): roda no app do Claude no computador dela. **Só funciona se o computador estiver ligado, acordado e com o Claude aberto no horário.** Se estiver desligado, o jornal sai quando ela abrir o Claude de novo.
 2. **Uma entrega só, à noite:** pra quem quer as duas edições mas não deixa o computador ligado de madrugada. Às 21h (ou no horário que ela escolher), sai a edição da noite e, junto, a da manhã seguinte, com a previsão de amanhã. As notícias da manhã ficam umas 10 horas mais velhas, mas o Kindle já acorda com o jornal.
-3. **Tarefa agendada na nuvem** (Claude Code na web): roda nos servidores do Claude, **com o computador desligado**. Exige uma conta no GitHub conectada ao Claude e o conector do Gmail. A configuração dela vai escrita no próprio texto da tarefa, porque a nuvem não enxerga o computador dela. A tarefa baixa os scripts deste repositório público a cada vez.
+3. **Tarefa agendada na nuvem** (Claude Code na web): roda nos servidores do Claude, **com o computador desligado**. Não precisa de conta no GitHub: a tarefa baixa os scripts deste repositório público a cada vez (`git clone https://github.com/brunabghe-ctrl/jornal-no-kindle`). Precisa de duas coisas:
+   - o **conector do Gmail** conectado no claude.ai;
+   - um **ambiente com acesso completo à internet**. O ambiente padrão bloqueia os sites de notícia e a previsão do tempo, e aí não tem o que escrever. Peça pra ela abrir https://claude.ai/code, criar um ambiente novo (ex.: "Jornal") com o acesso à rede em **completo** (Full) e te avisar. Use esse ambiente na tarefa.
+   A configuração dela vai escrita no próprio texto da tarefa, porque a nuvem não enxerga o computador dela. Deixe na tarefa só o conector do Gmail.
 
 Explique as três em poucas linhas e deixe ela escolher. Crie as tarefas com o prompt completo: a configuração, as seções, o estilo de capa, o endereço do Kindle e a instrução de seguir esta skill.
 

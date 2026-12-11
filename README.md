@@ -80,7 +80,7 @@ Depois de aprovar a primeira edição, peça: **"agenda o meu jornal"**. O Claud
 | --- | --- | --- |
 | Tarefa agendada no computador | Não. O computador precisa estar ligado, acordado e com o Claude aberto no horário. | Nada além do app. |
 | Uma entrega só, à noite | Precisa do computador ligado só nesse horário. A edição da noite e a da manhã seguinte chegam juntas. | Nada além do app. |
-| Tarefa agendada na nuvem | Sim. Roda nos servidores do Claude. | Uma conta no GitHub conectada ao Claude, e o Gmail conectado. |
+| Tarefa agendada na nuvem | Sim. Roda nos servidores do Claude. | O Gmail conectado e um ambiente com acesso completo à internet (o Claude te mostra como criar, leva 1 minuto). Não precisa de GitHub. |
 
 ## Regras que o jornal segue
 
